@@ -28,7 +28,13 @@ jobs:
 
       - name: Fix Java Kotlin compatibility
         run: |
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' project/app/build.gradle.kts
+          cat >> project/app/build.gradle.kts <<'EOF'
+
+          tasks.withType<JavaCompile>().configureEach {
+              sourceCompatibility = "17"
+              targetCompatibility = "17"
+          }
+          EOF
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
