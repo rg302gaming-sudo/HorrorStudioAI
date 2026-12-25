@@ -25,7 +25,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir project
-          unzip HorrorStudioAI_V2_Starter.zip -d project
+          unzip HorrorStudioAI_V3_New.zip -d project
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
