@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "HorrorStudioAI_v02_Android_REBUILT.zip"
+      - "HorrorStudioAI_V2_Starter.zip"
       - ".github/workflows/android.yml"
 
 jobs:
@@ -24,25 +25,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir project
-          unzip HorrorStudioAI_v02_Android_REBUILT.zip -d project
-
-      - name: Fix Java and Kotlin JVM targets
-        run: |
-          cat >> project/app/build.gradle.kts <<'EOF'
-
-          android {
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-          }
-
-          kotlin {
-              compilerOptions {
-                  jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-              }
-          }
-          EOF
+          unzip HorrorStudioAI_V2_Starter.zip -d project
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
